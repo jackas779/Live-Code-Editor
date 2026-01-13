@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Live Code Editor</title>
+</head>
+
+<body
+>
+  <div class="container">
+    <div class="left">
+      <label>HTML</label>
+      <textarea id="html-code" onkeyup="run()"></textarea>
+
+      <label>CSS</label>
+      <textarea id="css-code" onkeyup="run()"></textarea>
+
+      <label>JS</label>
+      <textarea id="js-code" onkeyup="run()"></textarea>
+    </div>
+    <div class="right">
+      <label>Output</label>
+      <iframe frameborder="0" id="output"></iframe>
+    </div>
+
+  </div>
+
+  <script>
+    function run() {
+
+      const htmlCode = document.getElementById("html-code").value;
+      const cssCode = document.getElementById("css-code").value;
+      const jsCode = document.getElementById("js-code").value;
+      const output = document.getElementById("output");
+
+      const doc = output.contentDocument
+
+      doc.open();
+      doc.write('<!DOCTYPE html><html><head><' + '/head><body><' + '/body><' + '/html>');
+      doc.close();
+
+      // Ahora inyectamos con seguridad
+      doc.body.innerHTML = htmlCode;
+
+
+      
+      const styleTag = doc.createElement('style');
+      styleTag.textContent = cssCode;
+      doc.head.appendChild(styleTag);
+
+
+      const scriptTag = doc.createElement('script');
+      // Usamos JSON.stringify para evitar errores de saltos de línea en el código del usuario
+      scriptTag.textContent = `try { eval(${JSON.stringify(jsCode)}); } catch(e) { console.error(e); }`;
+      doc.body.appendChild(scriptTag);
+
+    }
+
+
+  </script>
+
+
+</body>
+
+</html>
