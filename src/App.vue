@@ -1,6 +1,8 @@
 <script setup>
 
   import {ref, computed} from 'vue'
+  import { Splitpanes, Pane } from 'splitpanes'
+  import 'splitpanes/dist/splitpanes.css'
 
   import Editor from './components/editor.vue';
   import Preview from './components/preview.vue';
@@ -43,20 +45,33 @@
 
 <template>
   <div class="container">
-    <div class="left">
-      <Editor v-for="item in contents"
-       :key="item.id"
-       :type="item.type"
-       v-model="item.value"
-      >
-      {{ item.label }}
-      </Editor>
-    </div>
-  
-    <div class="right">
-      <Preview  :html="html" :css="css" :js="js" />
-    </div>
+    <splitpanes vertical>
+      <Pane>
+        <div class="left">
+          <splitpanes class="default-theme left" horizontal >
+            <pane v-for="item in contents" >
+              <Editor 
+              :key="item.id"
+              :type="item.type"
+              v-model="item.value"
+              >
+                {{ item.label }}
+              </Editor>
+            </pane>
+          </splitpanes>
+        </div>
+      </Pane>
+
+      <pane>
+        <div class="right">
+          <Preview  :html="html" :css="css" :js="js" />
+        </div>
+      </pane>
+    
+    </splitpanes>
   </div>
+
+
 
 </template>
 
