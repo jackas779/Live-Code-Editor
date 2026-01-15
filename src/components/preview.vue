@@ -31,3 +31,9 @@
     :srcdoc="srcdoc"
     :key="srcdoc" />
 </template>
+
+<style scoped>
+  iframe{
+    height: 100%;
+  }
+</style>

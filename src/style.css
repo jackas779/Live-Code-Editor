@@ -7,32 +7,14 @@
 
 body {
   /* background: #454545; */
-  color: #fff;
-}
-
-.container {
-  width: 100%;
+  background: #2c303a;
   height: 100vh;
-  padding: 20px;
-  display: flex;
 }
 
-.left,
-.right {
-  flex-basis: 50%;
-  padding: 10px;
-}
-
-textarea {
-  width: 100%;
+#app{
   height: 100%;
-  background: #1f1f1f;
-  color: #fff;
-  padding: 10px 20px;
-  border: 0;
-  outline: 0;
-  font-size: 18px;
-  overflow: auto;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 iframe {
@@ -52,4 +34,27 @@ label {
   align-items: center;
   background: #000;
   height: 30px;
+}
+
+/* Estilos globales para los separadores (Splitters) */
+.splitpanes__splitter {
+  background-color: #99999e;
+  position: relative;
+  transition: background-color 0.15s;
+}
+
+.splitpanes__splitter:hover {
+  background-color: #007fd4; /* Azul de VS Code al hacer hover */
+}
+
+.splitpanes--vertical > .splitpanes__splitter {
+  min-width: 8px; /* Un poco más ancho para que sea fácil de agarrar */
+  border-left: 1px solid #1e1e1e;
+  border-right: 1px solid #1e1e1e;
+}
+
+.splitpanes--horizontal > .splitpanes__splitter {
+  min-height: 8px;
+  border-top: 1px solid #1e1e1e;
+  border-bottom: 1px solid #1e1e1e;
 }

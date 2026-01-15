@@ -2,7 +2,9 @@
 
   import {ref, computed} from 'vue'
   import { Splitpanes, Pane } from 'splitpanes'
+
   import 'splitpanes/dist/splitpanes.css'
+  import '../src/style.css'
 
   import Editor from './components/editor.vue';
   import Preview from './components/preview.vue';
@@ -44,11 +46,11 @@
 </script>
 
 <template>
-  <div class="container">
-    <splitpanes vertical class="full-height">
+  <div >
+    <splitpanes vertical class="container">
       <!-- IZQUIERDA -->
-      <pane size="50">
-        <splitpanes horizontal class="full-height">
+      <pane size="50" >
+        <splitpanes horizontal >
           <pane
             v-for="item in contents"
             :key="item.id"
@@ -73,21 +75,10 @@
 </template>
 
 
-<style >
-.splitpanes--vertical > .splitpanes__splitter {
-  min-width: 3px;
-  background: linear-gradient(0deg, #111, #ccc);
-}
+<style scoped >
 
-.splitpanes--horizontal > .splitpanes__splitter {
-  min-height: 4px;
-  /* background: linear-gradient(0deg, #ccc, #111); */
-}
-
-.container,
-.full-height {
-  height: 100vh;
-}
-
-
+  .container{
+    border: solid 1px #fff;
+    /* border-radius: 8px; */
+  }
 </style>
