@@ -6,7 +6,7 @@
 }
 
 body {
-  background: #454545;
+  /* background: #454545; */
   color: #fff;
 }
 
@@ -32,6 +32,7 @@ textarea {
   border: 0;
   outline: 0;
   font-size: 18px;
+  overflow: auto;
 }
 
 iframe {

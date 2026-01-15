@@ -45,34 +45,49 @@
 
 <template>
   <div class="container">
-    <splitpanes vertical>
-      <Pane>
-        <div class="left">
-          <splitpanes class="default-theme left" horizontal >
-            <pane v-for="item in contents" >
-              <Editor 
-              :key="item.id"
+    <splitpanes vertical class="full-height">
+      <!-- IZQUIERDA -->
+      <pane size="50">
+        <splitpanes horizontal class="full-height">
+          <pane
+            v-for="item in contents"
+            :key="item.id"
+            size="33"
+          >
+            <Editor
               :type="item.type"
               v-model="item.value"
-              >
-                {{ item.label }}
-              </Editor>
-            </pane>
-          </splitpanes>
-        </div>
-      </Pane>
-
-      <pane>
-        <div class="right">
-          <Preview  :html="html" :css="css" :js="js" />
-        </div>
+            >
+              {{ item.label }}
+            </Editor>
+          </pane>
+        </splitpanes>
       </pane>
-    
+
+      <!-- DERECHA -->
+      <pane size="50">
+        <Preview :html="html" :css="css" :js="js" />
+      </pane>
     </splitpanes>
   </div>
-
-
-
 </template>
 
-<style scoped></style>
+
+<style >
+.splitpanes--vertical > .splitpanes__splitter {
+  min-width: 3px;
+  background: linear-gradient(0deg, #111, #ccc);
+}
+
+.splitpanes--horizontal > .splitpanes__splitter {
+  min-height: 4px;
+  /* background: linear-gradient(0deg, #ccc, #111); */
+}
+
+.container,
+.full-height {
+  height: 100vh;
+}
+
+
+</style>
